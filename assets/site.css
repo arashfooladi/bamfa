@@ -171,10 +171,6 @@ h3 {
   margin-top: 5px;
   color: var(--muted);
 }
-.toolbar p span {
-  font-weight: 550;
-  color: var(--ink);
-}
 .tools {
   gap: 20px;
 }
@@ -742,6 +738,15 @@ figcaption,
   }
 }
 @media (max-width: 420px) {
+  .base {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .base a[dir="ltr"] {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
   .mast nav {
     gap: 14px;
   }
