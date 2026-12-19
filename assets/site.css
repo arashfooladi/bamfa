@@ -134,15 +134,31 @@ h3 {
 .brand,
 .about-mark {
   aspect-ratio: 3 / 1;
-  overflow: hidden;
-  border-radius: 6px;
+  position: relative;
 }
+/* Use the original lettering as a mask so both page backgrounds show through. */
 .brand img,
 .about-mark img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.22);
+  display: none;
+}
+.brand::before,
+.about-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mask: url(bamfa.png) center / 122% auto no-repeat luminance;
+  clip-path: inset(0 13% 0 0);
+}
+.brand::after,
+.about-mark::after {
+  content: "";
+  position: absolute;
+  left: 87.35%;
+  top: 60.2%;
+  width: 5.5%;
+  aspect-ratio: 1;
+  background: #e6a51a;
 }
 .mast nav {
   gap: clamp(22px, 3vw, 40px);
