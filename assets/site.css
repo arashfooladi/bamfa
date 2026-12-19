@@ -128,13 +128,21 @@ h3 {
   min-height: 88px;
 }
 .brand {
-  font-size: 29px;
-  font-weight: 900;
-  gap: 8px;
-  line-height: 1;
+  width: 144px;
+  flex: none;
 }
-.brand img {
-  width: 36px;
+.brand,
+.about-mark {
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.brand img,
+.about-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.22);
 }
 .mast nav {
   gap: clamp(22px, 3vw, 40px);
@@ -387,7 +395,6 @@ h3 {
 .about-mark {
   width: 20%;
   margin-inline-end: 7%;
-  opacity: 0.14;
 }
 .enquiry {
   display: inline-block;
@@ -607,10 +614,7 @@ figcaption,
 }
 @media (max-width: 780px) {
   .brand {
-    font-size: 26px;
-  }
-  .brand img {
-    width: 31px;
+    width: 112px;
   }
   .mast .wrap {
     min-height: 72px;
@@ -737,6 +741,17 @@ figcaption,
     margin: 22px 0;
   }
 }
+@media (max-width: 500px) {
+  .mast nav {
+    gap: 14px;
+  }
+  .mast .action {
+    min-height: 40px;
+  }
+  .mast:has(nav a:nth-child(3)) .action span {
+    display: none;
+  }
+}
 @media (max-width: 420px) {
   .base {
     flex-wrap: wrap;
@@ -746,15 +761,6 @@ figcaption,
     order: 1;
     width: 100%;
     text-align: center;
-  }
-  .mast nav {
-    gap: 14px;
-  }
-  .mast .action {
-    min-height: 40px;
-  }
-  .mast:has(nav a:nth-child(3)) .action span {
-    display: none;
   }
   .tools span {
     padding: 0 5px;
@@ -772,11 +778,7 @@ figcaption,
     gap: 12px;
   }
   .brand {
-    gap: 4px;
-    font-size: 22px;
-  }
-  .brand img {
-    width: 26px;
+    width: 88px;
   }
   .action {
     padding-inline: 10px;
